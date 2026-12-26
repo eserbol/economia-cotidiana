@@ -6,3 +6,4 @@ dist
 .env
 entrega
 capturas
+__pycache__

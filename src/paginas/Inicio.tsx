@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { casaDeEjemplo, escenario } from '../calculo/casa'
 import { simularMes } from '../calculo/mes'
 import { titular } from '../calculo/resumen'
-import { Dibujo, Escena } from '../componentes/Objetos'
+import { Foto, imagen } from '../componentes/Objetos'
 import { Tablero } from '../componentes/Tablero'
-import { Tique } from '../componentes/Tique'
+import { Servicios } from '../componentes/Tique'
 
 const mes = simularMes(escenario(casaDeEjemplo()))
 const t = titular(mes)
@@ -24,56 +24,46 @@ export function Inicio() {
   const acaba = useCallback(() => ponHecho(1), [])
   return (
     <>
-      <section className="overflow-hidden bg-verde text-blanco">
-        <div className="marco grid grid-cols-1 items-center gap-x-8 pt-10 lg:grid-cols-[25rem_1fr] lg:py-10">
-          <div className="relative z-10">
-            <h1 className="text-[clamp(2.9rem,12.5vw,4.7rem)]! leading-[1]!">¿A qué día llegas?</h1>
-            <p className="mt-5 text-[1.2rem] leading-relaxed text-blanco/90">Pon lo que entra y lo que sale. En dos minutos ves dónde se acaba el dinero y qué puedes mover.</p>
-            <a href="/tu-mes/" className="boton boton-albero mt-7 w-full text-[1.1rem]! sm:w-auto">Ver mi mes</a>
-            <p className="mt-3 text-blanco/90">Gratis, sin registro y sin notas.</p>
+      <section className="relative lg:h-[min(62.5vw,58rem)] lg:min-h-[40rem]">
+        <div className="marco relative z-10 pt-7 pb-6 lg:pt-32">
+          <h1 className="text-[clamp(3.2rem,20vw,8.6rem)]! leading-[.93]! lg:leading-[.84]! lg:text-[clamp(6rem,9.6vw,9.4rem)]!">¿A qué día llegas?</h1>
+          <div className="mt-6 lg:mt-8 lg:flex lg:items-center lg:gap-8">
+            <a href="/tu-mes/" className="boton w-full px-9! py-4! text-[1.15rem]! sm:w-auto">Ver mi mes</a>
+            <p className="mt-4 max-w-[25rem] text-[1.12rem] leading-snug lg:mt-0">Pon lo que entra y lo que sale en casa, y mira hasta qué día alcanza. Son dos minutos, es gratis y no hay que registrarse.</p>
           </div>
-          <Escena que="tablero" w={1400} h={927} primera sizes="(min-width: 58rem) 52vw, 100vw" className="-mx-4 mt-3 w-[calc(100%+2rem)] max-w-none lg:mt-0 lg:-mr-16 lg:ml-0 lg:w-[calc(100%+4rem)]" />
+        </div>
+        <picture>
+          <source media="(min-width: 58rem)" srcSet={`${imagen('ancha-p')} 1500w, ${imagen('ancha-g')} 2400w`} sizes="100vw" width={2400} height={1500} />
+          <img src={imagen('alta-p')} srcSet={`${imagen('alta-p')} 800w, ${imagen('alta-g')} 1000w`} sizes="100vw" width={1000} height={1160} alt="" fetchPriority="high" className="aspect-[10/9] w-full object-cover object-[50%_22%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-bottom" />
+        </picture>
+      </section>
+
+      <section className="marco grid grid-cols-1 gap-x-16 gap-y-10 py-16 lg:grid-cols-[1fr_20rem] lg:py-28">
+        <div ref={caja}><Tablero mes={mes} partida={viaje} alAcabar={acaba} /></div>
+        <div className="-order-1 lg:order-none">
+          <h2 className={`transition-opacity ${llegado ? '' : 'opacity-0'}`}><span className="block text-[1.7rem]">Llegas al día</span><span className="block text-[9.5rem] leading-[.8] tracking-[-.04em]">{mes.llegaAl}</span></h2>
+          <p className={`mt-5 text-[1.35rem] font-semibold ${llegado ? '' : 'opacity-0'}`}>{t.falta}.</p>
+          <p className="mt-5 border-t border-linea pt-4">Esta familia es inventada: entran 1.500 € y salen 1.650 €. El monedero cruza el mes, paga cada recibo y se para donde se acaba el dinero.</p>
+          <p className="mt-3">Después puedes mover gastos y fechas, y ver cuántos días ganas.</p>
         </div>
       </section>
 
-      <section className="marco py-14 lg:py-20">
-        <h2>No es que lo hagas mal. Es que no cuadra.</h2>
-        <p className="mt-4 max-w-[38rem] text-[1.15rem]">Cuando el dinero no llega, apretar los dientes no lo arregla. Verlo en un tablero sí ayuda: sabes qué día se acaba, cuánto falta y por dónde empezar.</p>
-        <ol className="mt-9 grid gap-y-7 lg:grid-cols-3 lg:gap-x-10">
-          {[['nevera', 'Pones tu casa', 'Lo que entra y lo que sale, a ojo. Lo que no sepas, lo dejas en «no lo sé».'], ['monedero', 'El dinero camina', 'Cada baldosa es un día. El monedero paga y se para donde se acaba.'], ['cesta', 'Ganas días', 'Pruebas ideas, ves cuántos días sumas y te llevas tres pasos para esta semana.']].map(([o, a, b]) => (
-            <li key={a} className="grid grid-cols-[5.5rem_1fr] items-center gap-4"><Dibujo que={o} className="size-[5.5rem]" /><div><h3>{a}</h3><p className="mt-1">{b}</p></div></li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="bg-suave">
-        <div className="marco grid grid-cols-1 items-center gap-x-14 gap-y-7 py-14 lg:grid-cols-[19rem_1fr] lg:py-20">
-          <div>
-            <h2>Así se ve un mes</h2>
-            <p className="mt-4">Es una familia inventada: entran 1.500 € y salen 1.650 €. Cada baldosa es un día pagado.</p>
-            <p className={`mt-5 font-rotulo text-[1.7rem] leading-tight font-extrabold text-verde ${llegado ? '' : 'invisible'}`}>{t.llegas}.<br />{t.falta}.</p>
+      <section className="grid grid-cols-1 items-stretch bg-yeso lg:grid-cols-[1.15fr_1fr]">
+        <Foto que="mesa" w={1500} h={1000} sizes="(min-width: 58rem) 54vw, 100vw" className="h-full max-h-[26rem] w-full lg:max-h-none lg:min-h-[38rem]" />
+        <div className="w-[min(100%-2.2rem,33rem)] justify-self-center py-12 lg:w-auto lg:max-w-[35rem] lg:self-center lg:justify-self-start lg:px-16 lg:py-20">
+          <h2>Si quieres, lo miramos juntos</h2>
+          <div className="carta mt-6 grid gap-4">
+            <p>Soy Emilio. La primera vez hablamos por teléfono y es gratis. Me cuentas lo que entra, lo que sale y lo que más te preocupa, y te digo por dónde empezaría yo.</p>
+            <p>Si con eso te vale, ahí se queda. No tienes que contratar nada ni darme explicaciones.</p>
           </div>
-          <div ref={caja} className="rounded-2xl bg-blanco p-3.5 shadow-pieza sm:p-6"><Tablero mes={mes} partida={viaje} alAcabar={acaba} /></div>
+          <a href="/primera-sesion/" className="boton mt-8 w-full sm:w-auto">Pedir mi sesión gratis</a>
         </div>
       </section>
 
-      <section className="marco grid grid-cols-1 items-center gap-x-16 gap-y-10 py-14 lg:grid-cols-[1fr_25rem] lg:py-20">
-        <div>
-          <Escena que="llamada" w={1100} h={733} sizes="(min-width: 58rem) 36rem, 100vw" className="-ml-3 mb-3 w-full max-w-[34rem]" />
-          <h2>Y si quieres, lo miramos juntos</h2>
-          <p className="mt-4 text-[1.1rem]">Me llamo Emilio. La primera sesión es gratis: hablamos por teléfono, vemos tus números y te digo por dónde empezaría yo.</p>
-          <p className="mt-3 text-[1.1rem]">Después no tienes que contratar nada. Si ahí ya te vale, perfecto.</p>
-          <a href="/primera-sesion/" className="boton mt-6 w-full sm:w-auto">Pedir mi sesión gratis</a>
-        </div>
-        <Tique />
-      </section>
-
-      <section className="bg-rosa">
-        <div className="marco grid grid-cols-1 items-center gap-5 py-10 sm:grid-cols-[5.5rem_1fr_auto]">
-          <Dibujo que="bombilla" className="size-24" />
-          <div><h2 className="text-[1.7rem]!">¿Hay recibos sin pagar o falta para comer?</h2><p className="mt-2">Hay ayudas públicas para eso. Te cuento cuáles son y cómo se piden.</p></div>
-          <a href="/ayudas/" className="boton boton-claro">Ver ayudas gratuitas</a>
-        </div>
+      <section className="marco py-16 lg:py-28">
+        <h2 className="mb-8">Servicios y precios</h2>
+        <Servicios />
+        <p className="mt-10 max-w-[44rem] text-[1.12rem]"><strong>Si hay recibos sin pagar o no llega para comer,</strong> empieza por las ayudas públicas. He reunido las principales, con sus enlaces oficiales: <a href="/ayudas/">qué ayudas hay y cómo se piden</a>.</p>
       </section>
     </>
   )

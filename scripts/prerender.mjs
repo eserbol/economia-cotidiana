@@ -10,7 +10,7 @@ const indexar = process.env.INDEXAR === 'si'
 if (!sitio) console.warn('Aviso: falta SITE_URL. Las imágenes para compartir necesitan la dirección final.')
 const origen = sitio || 'http://localhost:8788'
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const letras = readdirSync('dist/assets').filter((f) => /red-hat/.test(f) && f.endsWith('.woff2'))
+const letras = readdirSync('dist/assets').filter((f) => /archivo/.test(f) && f.endsWith('.woff2'))
 
 for (const p of [...PAGINAS, NO_ENCONTRADA]) {
   const url = origen + p.ruta, img = `${origen}/og/${p.archivo}.png`

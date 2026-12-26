@@ -16,7 +16,7 @@
 - [ ] Confirmar las franjas: mañana, mediodía, tarde, me da igual. `src/contenido/franjas.ts`
 
 ## Confirmar con Emilio
-- [ ] **Lo que he escrito en tu nombre**: qué incluye cada servicio (por ejemplo, "un plan por escrito"), "Lo que no hago", que no llevas procesos de Segunda Oportunidad y "Cómo vas a sentirte en la llamada".
+- [ ] **Lo que he escrito en tu nombre**: qué incluye cada servicio (por ejemplo, "un plan por escrito"), "Lo que no hago", que no llevas procesos de Segunda Oportunidad, la carta de la portada y el texto de «Quién soy».
 - [ ] **Estimaciones de «No lo sé»**: son cifras redondas mías, sin estadística detrás. Repásalas en `estimar`, en `src/calculo/casa.ts`.
 - [ ] **Cookies**: comprobar al publicar si Cloudflare pone alguna.
 

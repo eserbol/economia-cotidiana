@@ -5,9 +5,9 @@ export function Dibujo({ que, className = '', pronto = false }: { que: string; c
   return <img src={imagen(`${que}-128`)} srcSet={`${imagen(`${que}-128`)} 128w, ${imagen(`${que}-256`)} 256w`} sizes="80px" width={128} height={128} alt="" loading={pronto ? undefined : 'lazy'} decoding="async" draggable={false} className={`object-contain ${className}`} />
 }
 
-/** Composición grande. Es ambiente: no aporta datos, así que no lleva texto alternativo. */
-export function Escena({ que, w, h, className = '', sizes, primera = false }: { que: string; w: number; h: number; className?: string; sizes: string; primera?: boolean }) {
-  return <img src={imagen(`${que}-p`)} srcSet={`${imagen(`${que}-p`)} 720w, ${imagen(`${que}-g`)} ${w}w`} sizes={sizes} width={w} height={h} alt="" loading={primera ? undefined : 'lazy'} fetchPriority={primera ? 'high' : undefined} decoding="async" className={`${primera ? '' : 'funde'} ${className}`} />
+/** Fotos de la casa, hechas en arte/habitacion.py. Ambiente: no aportan datos, así que no llevan texto alternativo. */
+export function Foto({ que, w, h, sizes, className = '' }: { que: string; w: number; h: number; sizes: string; className?: string }) {
+  return <img src={imagen(`${que}-p`)} srcSet={`${imagen(`${que}-p`)} 800w, ${imagen(`${que}-g`)} ${w}w`} sizes={sizes} width={w} height={h} alt="" loading="lazy" decoding="async" className={`object-cover ${className}`} />
 }
 
 export const objetoDe: Record<string, string> = {

@@ -250,35 +250,7 @@ def pon(nombre, p, e=1, giro=0):
         if o.parent is None: o.parent = r
     r.location = p; r.scale = (e, e, e); r.rotation_euler = (0, 0, rad(giro))
 
-def tablero():
-    """El mes: 24 baldosas puestas, 6 huecos y los objetos que se pagan."""
-    caja((6.5, 5.5, .3), (0, 0, -.17), mat('#dfe5df', .6, 0, 0), .13)
-    lugar = lambda d: ((lambda f, c: (-2.5 + (c if f % 2 == 0 else 5-c), 2 - f))((d-1)//6, (d-1) % 6))
-    for d in range(1, 31):
-        x, y = lugar(d)
-        if d > 24: caja((.86, .86, .02), (x, y, -.012), mat('#b4beb7', .9, 0, 0), .008); continue
-        caja((.92, .92, .16), (x, y, .06), mat(CAL, .3), .035)
-        bpy.ops.mesh.primitive_plane_add(size=.86, location=(x, y, .1425)); C.object.data.materials.append(mat('#ffffff', .45, 0, .1, 0, os.path.join(AQUI, 'texturas', f'{(d-1)//7}.png')))
-    for d, n, e, g in ((1, 'casa', .5, 14), (3, 'llaves', .5, 8), (5, 'tele', .42, 8), (6, 'recibo', .48, -6), (8, 'bombilla', .52, 0), (10, 'mochila', .52, 14), (12, 'grifo', .46, 0), (15, 'cesta', .52, 12), (17, 'movil', .44, 24), (20, 'bus', .38, 28), (24, 'monedero', .62, 14)):
-        x, y = lugar(d); pon(n, (x, y, .15), e, g)
-    luces(1.55, .5); camara((-3.6, -12.6, 10.0), (.12, .1, .3), 70)
-
-def llamada():
-    pon('telefono', (.1, -.1, 0), 1.15, 4); pon('calendario', (-1.75, .75, 0), .95, 14); pon('recibo', (1.75, .7, 0), .95, -16); pon('llaves', (1.6, -.75, 0), .55, -8)
-    luces(1.2); suelo(); camara((-1.6, -11.5, 4.6), (0, .1, .75), 82)
-
-def cocina():
-    pon('nevera', (-.75, .9, 0), 1.35, 6); pon('mochila', (.75, .35, 0), .95, -10); pon('cesta', (-1.0, -.75, 0), .72, 12); pon('monedero', (.55, -1.0, 0), .6, -6); pon('sobre', (1.75, .75, 0), .7, -18)
-    luces(1.2); suelo(); camara((-1.4, -11.5, 4.6), (.2, .1, 1.32), 70)
-
-ESCENAS = {'tablero': (tablero, 1400, 1120), 'llamada': (llamada, 1200, 800), 'cocina': (cocina, 1100, 1000)}
-
 if __name__ == '__main__':
     fuera, n = os.path.abspath(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 96
-    t = float(os.environ.get('TAM', 1))
-    for k in sys.argv[3:] or [*OBJ, *ESCENAS]:
-        limpia(); ruta = os.path.join(fuera, k+'.png')
-        if k in ESCENAS:
-            f, w, h = ESCENAS[k]; f(); render(ruta, int(w*t), int(h*t), n)
-        else:
-            OBJ[k](); luces(); camara((-3.1, -8.6, 4.0), (0, 0, .92), 105); render(ruta, 512, 512, n)
+    for k in sys.argv[3:] or OBJ:
+        limpia(); OBJ[k](); luces(); camara((-3.1, -8.6, 4.0), (0, 0, .92), 105); render(os.path.join(fuera, k+'.png'), 512, 512, n)

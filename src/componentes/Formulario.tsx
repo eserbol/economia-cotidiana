@@ -66,7 +66,7 @@ export function Formulario({ resultado }: { resultado: string | null }) {
 
   if (estado === 'bien')
     return (
-      <div ref={caja} tabIndex={-1} role="status" className="pieza bg-verde! p-6 text-blanco">
+      <div ref={caja} tabIndex={-1} role="status" className="bg-azul p-7 text-blanco">
         <Dibujo que="telefono" className="size-16" />
         <h3 className="mt-3 text-[1.7rem]">Hecho, {v.nombre.trim()}.</h3>
         <p className="mt-2">Emilio te llamará al <strong className="whitespace-nowrap">{v.telefono.trim()}</strong>. No tienes que preparar nada.</p>
@@ -77,7 +77,7 @@ export function Formulario({ resultado }: { resultado: string | null }) {
   const attrs = (k: keyof Errores) => ({ name: k, 'aria-invalid': errores[k] ? true : undefined, 'aria-describedby': errores[k] ? `e-${k}` : undefined })
 
   return (
-    <form ref={forma} onSubmit={enviar} noValidate inert={!listo} method="post" className="pieza p-5 sm:p-7" aria-label="Pedir la primera sesión gratuita">
+    <form ref={forma} onSubmit={enviar} noValidate inert={!listo} method="post" className="bg-yeso p-5 sm:p-8" aria-label="Pedir la primera sesión gratuita">
       <div ref={caja} tabIndex={-1} role="alert" className={estado === 'mal' ? 'mb-5 rounded-lg border border-almagre bg-cal p-3 font-semibold' : ''}>{estado === 'mal' && aviso}</div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -95,7 +95,7 @@ export function Formulario({ resultado }: { resultado: string | null }) {
         <legend className="mb-1 font-bold">¿Cuándo te llamo?</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {FRANJAS.map((f) => (
-            <label key={f.id} className="flex min-h-12 items-center gap-2 rounded-lg border border-borde px-3 py-1.5 leading-tight has-checked:border-verde has-checked:bg-suave has-checked:font-semibold has-checked:ring-1 has-checked:ring-verde">
+            <label key={f.id} className="flex min-h-12 items-center gap-2 rounded-lg border border-borde px-3 py-1.5 leading-tight has-checked:border-azul bg-blanco has-checked:font-semibold has-checked:ring-1 has-checked:ring-azul">
               <input type="radio" className="size-5 flex-none accent-verde" value={f.id} checked={v.franja === f.id} onChange={() => cambia({ franja: f.id })} name="franja" />{f.texto}
             </label>
           ))}

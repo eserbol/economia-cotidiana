@@ -34,30 +34,32 @@ Un calendario de imanes: recibos pillados, notas a mano, dibujos de los niños.
 3. **No castiga.** Sin casillas rojas, sin "pierdes". El cemento es un suelo a medias, y un suelo a medias se termina.
 4. **Sirve para todo el recorrido.** Los cinco pasos son cinco baldosas; las medidas ponen baldosas.
 
-## Segunda versión: más profesional y en 3D
+## Versión actual: cal y azulete
 
-Emilio pidió un aspecto más profesional e imágenes en 3D. La idea del suelo sigue igual; cambia cómo se ve.
+Hubo una segunda versión, verde y con objetos en 3D sueltos. Era correcta, pero podía ser la web de cualquiera. Emilio pidió que no pareciera hecha por una IA. Esta es la tercera.
 
-- **Fuera** los contornos gruesos, los cantos de ficha y las franjas de muchos colores.
-- **Un color manda:** verde botella. El albero queda para el botón de la portada. Los demás colores solo viven en las baldosas y en los objetos.
-- **Objetos en 3D propios**, modelados y renderizados con Blender en `arte/objetos.py`. Sustituyen a los dibujos SVG. Siguen sin salir huchas ni monedas.
-- **Letra:** Red Hat Display para títulos y Red Hat Text para leer. Licencia libre, servidas desde la propia web.
+**La idea.** La web es una casa de aquí: pared encalada, zócalo de azulete, sol de persiana y un suelo hidráulico a medio poner. El titular está escrito en la pared. El pie de página es el zócalo.
 
-## Reglas
+**La foto de portada es el juego.** Tiene 30 huecos en zigzag, los mismos que el tablero: 24 baldosas puestas, el monedero en la 24, seis huecos con el mortero peinado y, al lado, las baldosas que faltan por poner.
 
-**Color con función.** Cada semana tiene un dibujo y un color. Los días ganados son siempre rosas y con ondas. Los días sin cubrir son huecos grises. Nunca se usa solo el color.
+### Lo que se ha quitado, y por qué
+- La fila de tres iconos con tres frases, las tarjetas con sombra y las esquinas redondeadas: son lo que hace todo el mundo.
+- Los objetos flotando sin suelo. Ahora hay un lugar, una luz y una escala real.
+- Las frases de anuncio («No es que… es que…»). Queda lo que Emilio diría por teléfono.
 
+### Reglas
 | Nombre | Hex | Uso |
 |---|---|---|
-| Tinta | `#14332C` | Texto y pie |
-| Verde botella | `#0B5A4B` | Portada, botones, enlaces |
-| Albero | `#F3B73A` | Botón sobre verde |
-| Suave | `#EEF5F1` | Fondos de apoyo |
-| Rosa pálido | `#FBE9E4` | Avisos de ayuda |
-| Almagre | `#A93820` | Errores |
+| Tinta | `#17191E` | Texto |
+| Azulete | `#1B3F94` | Botones, enlaces, zócalo |
+| Yeso | `#F3F2EE` | Fondos de apoyo |
+| Almagre | `#A5341C` | Errores |
+| Rosa teja | `#F6E3DC` | Avisos de ayuda |
 
-**Piezas.** Blanco, borde fino y sombra suave. Las baldosas tienen brillo de cerámica.
-
-**Objetos.** Luz cálida desde la izquierda, materiales mates, latón y acero. Todos con la misma cámara. Los pequeños pesan unos 4 KB cada uno.
-
-**Movimiento.** Solo uno, y explica el dinero: el monedero avanza, paga cada recibo y pone baldosas hasta donde llega. Se puede saltar y repetir. Con `prefers-reduced-motion` aparece directamente el resultado. Sin sonido.
+- **El color vive en las baldosas.** Todo lo demás es blanco, tinta y azulete.
+- **Estructura con líneas finas**, como un libro de cuentas. Sin sombras ni tarjetas.
+- **El número manda.** «24» es lo más grande de la página, porque es la respuesta.
+- **Letra.** Archivo, estrecha en los títulos, con aire de rótulo. Literata, solo cuando habla Emilio. Licencia libre y recortadas al español: 64 KB entre las dos.
+- **Baldosas.** Cada semana tiene su dibujo. Los días con recibos llevan una baldosa lisa con el objeto. Los días ganados son rosas. Los que faltan son mortero. Nunca se usa solo el color.
+- **Movimiento.** Uno: el monedero avanza, paga y coloca baldosas hasta donde llega. Con `prefers-reduced-motion` sale directamente el resultado. Sin sonido.
+- **Fotos.** Son renders propios (`arte/habitacion.py`), no fotos reales ni de banco.

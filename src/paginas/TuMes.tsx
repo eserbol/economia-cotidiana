@@ -56,8 +56,8 @@ export function TuMes() {
           {PASOS.map((p, i) => (
             <li key={p.id}>
               <a href={`#${p.id}`} aria-current={i === paso ? 'step' : undefined}
-                className={`flex h-full min-h-14 flex-col items-center justify-center rounded-lg border border-linea px-0.5 py-1 text-center text-[.76rem] leading-tight text-tinta no-underline sm:flex-row sm:gap-2 sm:text-[1rem] ${i === paso ? 'border-verde bg-verde font-semibold text-blanco!' : i < paso ? 'bg-suave' : 'bg-blanco'}`}>
-                <span className="font-rotulo text-[1.15rem]" aria-hidden="true">{i + 1}</span>{p.nombre}
+                className={`block h-full min-h-14 border-t-[3px] pt-2 text-[.8rem] leading-tight text-tinta no-underline sm:text-[1rem] ${i === paso ? 'border-azul font-semibold' : i < paso ? 'border-azul/40' : 'border-linea'}`}>
+                {p.nombre}
               </a>
             </li>
           ))}
@@ -97,11 +97,11 @@ function Contador({ nombre, valor, min, alCambiar }: { nombre: string; valor: nu
   )
 }
 
-function Grupo({ titulo, color, children }: { titulo: string; color: string; children: ReactNode }) {
+function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="pieza mt-6 overflow-hidden">
-      <h2 className={`border-b border-linea px-4 py-2.5 text-[1.35rem] sm:px-6 ${color}`}>{titulo}</h2>
-      <div className="px-4 sm:px-6">{children}</div>
+    <section className="mt-12">
+      <h2 className="border-b-2 border-tinta pb-2.5">{titulo}</h2>
+      <div>{children}</div>
     </section>
   )
 }
@@ -150,7 +150,7 @@ function PasoCasa({ e, titulo }: PropsPaso) {
           <button type="button" className="boton boton-claro flex-none" onClick={() => e.borrar('vacia')}>Empezar en blanco</button>
         </div>
       )}
-      <Grupo titulo="Quién vive y qué entra" color="bg-suave">
+      <Grupo titulo="Quién vive y qué entra">
         <div className="grid gap-3 border-b border-linea py-4 sm:grid-cols-2">
           <Contador nombre="Adultos" valor={casa.adultos} min={1} alCambiar={(adultos) => cambia((k) => ({ ...k, adultos }))} />
           <Contador nombre="Menores" valor={casa.menores} min={0} alCambiar={(menores) => cambia((k) => ({ ...k, menores }))} />
@@ -171,9 +171,9 @@ function PasoCasa({ e, titulo }: PropsPaso) {
         ))}
         {casa.ingresos.length < 4 && <button type="button" className="enlace my-2" onClick={() => cambia((k) => ({ ...k, ingresos: [...k.ingresos, { id: `i${Math.max(...k.ingresos.map((i) => Number(i.id.slice(1)))) + 1}`, cents: null, dia: 15 }] }))}>+ Añadir otro cobro</button>}
       </Grupo>
-      <Grupo titulo="Lo primero" color="bg-suave">{filas(['vivienda', 'luz', 'agua', 'comida'], e)}</Grupo>
-      <Grupo titulo="El día a día" color="bg-suave">{filas(['transporte', 'hijos', 'movil', 'suscripciones', 'deudas', 'otros'], e)}</Grupo>
-      <label className="pieza mt-6 flex gap-3 p-4 sm:px-6"><input type="checkbox" className="casilla" checked={casa.impago} onChange={(ev) => cambia((k) => ({ ...k, impago: ev.target.checked }))} /><span><strong>Tenemos algún recibo sin pagar.</strong> <span className="block text-tinta2">Pasa mucho. Si lo marcas, te enseñamos ayuda gratuita.</span></span></label>
+      <Grupo titulo="Lo primero">{filas(['vivienda', 'luz', 'agua', 'comida'], e)}</Grupo>
+      <Grupo titulo="El día a día">{filas(['transporte', 'hijos', 'movil', 'suscripciones', 'deudas', 'otros'], e)}</Grupo>
+      <label className="mt-10 flex gap-3 bg-yeso p-4 sm:p-5"><input type="checkbox" className="casilla" checked={casa.impago} onChange={(ev) => cambia((k) => ({ ...k, impago: ev.target.checked }))} /><span><strong>Tenemos algún recibo sin pagar.</strong> <span className="block text-tinta2">Pasa mucho. Si lo marcas, te enseñamos ayuda gratuita.</span></span></label>
       <div className="mt-7"><Seguir a="mes">Ver mi mes</Seguir></div>
     </div>
   )
@@ -185,8 +185,10 @@ function Resultado({ r, visible = true }: { r: ResultadoMes; visible?: boolean }
   const t = titular(r)
   return (
     <div className={visible ? '' : 'invisible'}>
-      <p className="font-rotulo text-[clamp(2.1rem,8vw,3.4rem)] leading-[1.05] text-balance">{t.llegas}.</p>
-      <p className="mt-1 text-[1.35rem] leading-snug font-semibold">{t.falta}.</p>
+      {r.llegaAl !== null && r.diasCubiertos < 30 && !r.sinDatos
+        ? <p className="font-rotulo leading-none"><span className="block text-[1.7rem]">Llegas al día </span><span className="block text-[8.5rem] leading-[.82] tracking-[-.04em]">{r.llegaAl}</span><span className="sr-only">.</span></p>
+        : <p className="font-rotulo text-[clamp(2.4rem,9vw,3.4rem)] leading-[1] text-balance">{t.llegas}.</p>}
+      <p className="mt-4 text-[1.35rem] leading-snug font-semibold">{t.falta}.</p>
       {r.dias[0].dia !== 1 && r.diasCubiertos > 0 && r.diasCubiertos < 30 && <p className="mt-1">Son {r.diasCubiertos} días desde que cobras.</p>}
     </div>
   )
@@ -225,8 +227,8 @@ function PasoMes({ e, titulo, viaje, otraVez }: PropsPaso) {
         <div>
           <Tablero mes={e.antes} partida={llegado && viaje ? 0 : viaje} alAcabar={acaba} />
           <dl className="mt-4 grid grid-cols-2 gap-3 text-center">
-            <div className="rounded-lg border border-linea bg-blanco py-2"><dt>Entra</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.ingresos)}</dd></div>
-            <div className="rounded-lg border border-linea bg-blanco py-2"><dt>Sale</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.gastos)}</dd></div>
+            <div className="border-t border-linea py-2 text-left"><dt>Entra</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.ingresos)}</dd></div>
+            <div className="border-t border-linea py-2 text-left"><dt>Sale</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.gastos)}</dd></div>
           </dl>
           <MesEnLista mes={e.antes} />
         </div>
@@ -252,7 +254,7 @@ const paso = (max: Cents) => (max > 100_00 ? 500 : 100)
 
 function Ficha({ objeto, titulo, texto, children, activa }: { objeto: string; titulo: string; texto: string; children: ReactNode; activa: boolean }) {
   return (
-    <li className={`grid grid-cols-[3rem_1fr] gap-x-3 border-b border-linea px-4 py-4 last:border-0 ${activa ? 'bg-suave' : ''}`}>
+    <li className={`grid grid-cols-[3rem_1fr] gap-x-3 border-b border-linea py-5 ${activa ? '-mx-3 bg-yeso px-3' : ''}`}>
       <Dibujo que={objeto} className="size-12" />
       <div><h2 className="text-[1.2rem]">{titulo}</h2><p className="text-[1rem] leading-snug text-tinta2">{texto}</p></div>
       <div className="col-span-2 mt-2">{children}</div>
@@ -287,7 +289,7 @@ function PasoDias({ e, titulo }: PropsPaso) {
           <p className="sr-only" role="status">{e.cambios ? `${frase}. ${t.llegas}. ${t.falta}.` : ''}</p>
         </div>
         <div>
-          <ul className="pieza overflow-hidden">
+          <ul className="border-t-2 border-tinta">
             {RECORTABLES.filter((id) => alMes(casa, id) > 0).map((id) => {
               const max = alMes(casa, id), v = menosReal(casa, m, id), s = paso(max)
               const [ti, tx] = TEXTO[id]!
@@ -343,9 +345,9 @@ function PasoPlan({ e, titulo }: PropsPaso) {
       <p className="mt-1">Tres pasos, por orden. Con el primero ya vale para hoy.</p>
       <ol className="mt-6 grid gap-4">
         {pasos.map((p, i) => (
-          <li key={p.id} className="pieza grid grid-cols-[3.4rem_1fr] overflow-hidden sm:grid-cols-[4.4rem_1fr_6.5rem]">
-            <span className={`grid place-items-center border-r border-linea font-rotulo text-[2.2rem] bg-suave text-verde`}>{i + 1}</span>
-            <div className="p-4 sm:p-5">
+          <li key={p.id} className="pieza grid grid-cols-[3.2rem_1fr] sm:grid-cols-[5.5rem_1fr_6.5rem]">
+            <span className={`pt-3 font-rotulo text-[3.6rem] leading-none`}>{i + 1}</span>
+            <div className="py-4">
               <h2 className="text-[1.4rem]">{p.titulo}</h2>
               <p className="mt-1.5">{p.detalle}</p>
               {p.enlaceAyuda && <a className="enlace no-papel" href={`/ayudas/${p.id === 'bono-social' || p.id === 'servicios-sociales' ? '#' + p.id : ''}`}>Cómo se pide</a>}
@@ -378,7 +380,7 @@ function PasoLlamada({ e, titulo }: PropsPaso) {
         <section className="mb-12">
           <h1 ref={titulo} tabIndex={-1}>Primero, ayuda gratuita</h1>
           <p className="mt-3 mb-6 text-[1.1rem]">Antes de llamarme a mí, mira esto. Son ayudas públicas. Informarte y pedirlas es gratis.</p>
-          <div className="pieza px-5 pb-6 sm:px-7"><ListaAyudas nivel={2} /></div>
+          <div className="pieza pb-6"><ListaAyudas nivel={2} /></div>
         </section>
       )}
       <T ref={grave ? undefined : titulo} tabIndex={grave ? undefined : -1} id="hablamos">¿Lo miramos juntos?</T>

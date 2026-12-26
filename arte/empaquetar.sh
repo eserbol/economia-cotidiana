@@ -1,11 +1,14 @@
 #!/bin/sh
-# Recorta los renders y los pasa a WebP. Uso: sh arte/empaquetar.sh CARPETA_DE_RENDERS
+# Pasa los renders a WebP. Uso: sh arte/empaquetar.sh CARPETA_DE_RENDERS
 set -e
+web() { convert "$1" -level 0,91% -resize "$2x" -quality "$3" -define webp:method=6 "public/img/$4.webp"; }
 for f in "$1"/*.png; do
   n=$(basename "$f" .png)
   case $n in
-    tablero) for t in "g 1400" "p 720"; do set -- "$1" $t; convert "$f" -trim +repage -resize "$3x" -quality 82 -define webp:method=6 "public/img/$n-$2.webp"; done ;;
-    llamada|cocina) for t in "g 1100" "p 720"; do set -- "$1" $t; convert "$f" -resize "$3x" -quality 80 -define webp:method=6 "public/img/$n-$2.webp"; done ;;
-    *) for t in 512 256 128; do convert "$f" -trim +repage -resize 480x480 -gravity center -background none -extent 512x512 -resize ${t}x -quality 84 -define webp:method=6 "public/img/$n-$t.webp"; done ;;
+    ancha) web "$f" 2400 84 ancha-g; web "$f" 1500 82 ancha-p ;;
+    alta) web "$f" 1000 82 alta-g; web "$f" 800 80 alta-p ;;
+    mesa) web "$f" 1500 84 mesa-g; web "$f" 800 76 mesa-p ;;
+    detalle) web "$f" 1200 84 detalle-g; web "$f" 800 76 detalle-p ;;
+    *) for t in 256 128; do convert "$f" -trim +repage -resize 480x480 -gravity center -background none -extent 512x512 -resize ${t}x -quality 84 -define webp:method=6 "public/img/$n-$t.webp"; done ;;
   esac
 done

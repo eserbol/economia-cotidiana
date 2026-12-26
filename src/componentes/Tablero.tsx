@@ -76,7 +76,8 @@ export function Tablero({ mes, antes, partida = 0, alAcabar }: Props) {
           return (
             <li key={i} className="dia" style={variables(i)} data-puesta={puesta ? 'si' : 'no'} data-d6={lugar(i, 6).d} data-d10={lugar(i, 10).d}>
               <span className="cemento"><span className="num">{d.dia}</span></span>
-              <span className="loseta"><Baldosa tipo={ganada ? GANADA : Math.floor(i / 7)} /><span className="num">{d.dia}</span></span>
+              <span className="loseta">{/* Los días con recibos llevan una baldosa lisa, para que se lea el objeto. */}
+                {objetos.length ? <span className={`lisa ${ganada ? 'lisa-ganada' : ''}`} /> : <Baldosa tipo={ganada ? GANADA : Math.floor(i / 7)} />}<span className="num">{d.dia}</span></span>
               {objetos.length > 0 && <span className="obj"><Dibujo que={objetoDe[objetos[0]] ?? 'recibo'} className="size-full" pronto /></span>}
               {objetos.length > 1 && <span className="mas">+{objetos.length - 1}</span>}
             </li>
@@ -84,7 +85,7 @@ export function Tablero({ mes, antes, partida = 0, alAcabar }: Props) {
         })}
         <li className="monedero" style={variables(donde)}><Dibujo que="monedero" pronto /></li>
       </ol>
-      <p className="mt-3 min-h-[3.2rem] rounded-lg bg-suave px-3.5 py-2.5 text-[1rem] leading-snug" aria-hidden="true">
+      <p className="mt-3 min-h-[3.2rem] text-[1.05rem] leading-snug" aria-hidden="true">
         {mes.sinDatos ? 'Pon algún número en «Tu casa» para mover el monedero.'
           : paso === null
             ? tope === 30 ? `Fin de mes. En el monedero: ${euros(mes.dias[29].saldo)}.`

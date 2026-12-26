@@ -1,40 +1,36 @@
 import type { ReactNode } from 'react'
 import { ListaAyudas } from '../componentes/Comunes'
+import { Servicios } from '../componentes/Tique'
 import { Pendiente } from '../componentes/Pendiente'
-import { Dibujo, Escena } from '../componentes/Objetos'
+import { Foto } from '../componentes/Objetos'
 
 const Cierre = () => (
-  <section className="bg-verde text-blanco">
-    <div className="marco flex flex-col items-start gap-5 py-10 md:flex-row md:items-center md:justify-between">
-      <div><h2>¿Lo miramos juntos?</h2><p className="mt-2 text-[1.15rem]">La primera sesión es gratis.</p></div>
-      <a href="/primera-sesion/" className="boton boton-albero w-full md:w-auto">Pedir mi sesión gratis</a>
+  <section className="bg-yeso">
+    <div className="marco flex flex-col items-start gap-6 py-12 md:flex-row md:items-end md:justify-between lg:py-16">
+      <h2>¿Lo miramos juntos?<br />La primera sesión es gratis.</h2>
+      <a href="/primera-sesion/" className="boton w-full flex-none md:w-auto">Pedir mi sesión gratis</a>
     </div>
   </section>
 )
 
 export function ComoTrabajo() {
-  const S = ({ o, t, children }: { o: string; t: string; children: ReactNode }) => (
-    <li className="group relative grid grid-cols-[4rem_minmax(0,1fr)] gap-4 pb-9 last:pb-0"><span className="absolute top-14 bottom-0 left-8 w-px bg-borde group-last:hidden" aria-hidden="true" /><span className="relative grid size-16 place-items-center rounded-full bg-suave p-1.5"><Dibujo que={o} className="size-full" /></span><div><h2 className="text-[1.6rem]!">{t}</h2><div className="mt-1 grid gap-2">{children}</div></div></li>
-  )
   return (
     <>
-      <div className="marco grid grid-cols-1 items-start gap-x-14 gap-y-10 py-10 lg:grid-cols-[1fr_24rem] lg:py-14">
-        <div>
-          <h1>Cómo trabajo</h1>
-          <p className="mt-4 mb-9 text-[1.2rem]">Empezamos por una llamada gratis. Lo demás solo existe si tú lo pides.</p>
-          <ol>
-            <S o="telefono" t="Primera sesión gratuita"><p>Te llamo cuando te venga bien. Miramos lo que entra, lo que sale y qué te preocupa más.</p><p><strong>No te obliga a nada.</strong> No pido tarjeta ni datos del banco. Si después no quieres seguir, no pasa nada.</p></S>
-            <S o="recibo" t="Diagnóstico"><p>Un solo pago. Repasamos juntos todos los gastos de casa, recibo a recibo. Te llevas un plan por escrito.</p><p>Precio: <Pendiente /></p></S>
-            <S o="calendario" t="Acompañamiento"><p>Cada mes vemos qué ha pasado, qué ha funcionado y qué toca ahora.</p><p>Precio: <Pendiente /></p></S>
-            <S o="mochila" t="Talleres"><p>Para grupos: asociaciones, colegios, vecinos. Economía de casa contada en claro.</p><p>Precio: <Pendiente /></p></S>
-          </ol>
+      <div className="marco py-12 lg:py-20">
+        <h1>Cómo trabajo</h1>
+        <p className="mt-6 mb-12 max-w-[36rem] text-[1.25rem] leading-snug">Empezamos por una llamada gratis. Lo demás solo existe si tú lo pides.</p>
+        <Servicios />
+        <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 lg:mt-24 lg:grid-cols-2">
+          <section>
+            <h2>La sesión gratuita</h2>
+            <p className="mt-5 text-[1.1rem]">Te llamo cuando te venga bien. Miramos lo que entra, lo que sale y lo que más te preocupa.</p>
+            <p className="mt-3 text-[1.1rem]"><strong>No te obliga a nada.</strong> No pido tarjeta ni datos del banco. Si después no quieres seguir, no pasa nada.</p>
+          </section>
+          <section>
+            <h2>Lo que no hago</h2>
+            <ul className="mt-5 text-[1.1rem]">{['No vendo préstamos, seguros ni cuentas.', 'No digo dónde invertir.', 'No negocio deudas con bancos ni empresas.', 'No prometo resultados.', 'No pido tus claves. Nunca.'].map((x) => <li key={x} className="border-t border-linea py-2.5">{x}</li>)}</ul>
+          </section>
         </div>
-        <aside className="grid gap-8">
-          <div className="rounded-2xl bg-suave p-6">
-            <h2 className="text-[1.5rem]!">Lo que no hago</h2>
-            <ul className="mt-3 grid gap-2">{['No vendo préstamos, seguros ni cuentas.', 'No digo dónde invertir.', 'No negocio deudas con bancos ni empresas.', 'No prometo resultados.', 'No pido tus claves. Nunca.'].map((x) => <li key={x} className="border-t border-linea pt-2">{x}</li>)}</ul>
-          </div>
-        </aside>
       </div>
       <Cierre />
     </>
@@ -44,20 +40,17 @@ export function ComoTrabajo() {
 export function QuienSoy() {
   return (
     <>
-      <div className="marco grid grid-cols-1 items-start gap-10 py-10 lg:grid-cols-[1fr_28rem] lg:py-14">
-        <div className="max-w-[38rem]">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr]">
+        <div className="px-[1.1rem] py-12 lg:pr-16 lg:pl-[max(1.1rem,calc((100vw-70rem)/2))] lg:py-24">
           <h1>Quién soy</h1>
-          <p className="mt-4 text-[1.3rem] leading-snug">Soy Emilio. Ayudo a familias a organizar el dinero de casa.</p>
-          <p className="mt-5"><Pendiente>experiencia propia de Emilio, contada por él</Pendiente></p>
-          <h2 className="mt-10 text-[1.8rem]!">Cómo vas a sentirte en la llamada</h2>
-          <ul className="mt-4 grid gap-3">
-            <li className="border-l-2 border-verde pl-4"><strong>Sin vergüenza.</strong> No te voy a reñir ni a preguntar por qué compraste eso.</li>
-            <li className="border-l-2 border-anil pl-4"><strong>Sin prisa.</strong> Si hay que parar, paramos.</li>
-            <li className="border-l-2 border-almagre pl-4"><strong>Sin palabras raras.</strong> Si digo una, me la haces explicar.</li>
-          </ul>
-          <p className="mt-8 font-rotulo text-[2rem]">Emilio</p>
+          <div className="carta mt-8 grid gap-5">
+            <p className="text-[1.35rem] leading-snug">Soy Emilio. Ayudo a familias a organizar el dinero de casa.</p>
+            <p className="font-sans"><Pendiente>experiencia propia de Emilio, contada por él</Pendiente></p>
+            <p>En la llamada no te voy a reñir ni a preguntar por qué compraste aquello. Si hay que parar, paramos. Y si digo una palabra rara, me la haces explicar.</p>
+            <p>Emilio</p>
+          </div>
         </div>
-        <div className="rounded-2xl bg-[#d9e9e2] pt-4"><Escena que="cocina" w={1100} h={1000} sizes="(min-width: 58rem) 30rem, 90vw" className="w-full" /></div>
+        <Foto que="detalle" w={1200} h={1300} sizes="(min-width: 58rem) 50vw, 100vw" className="h-full max-h-[30rem] w-full lg:max-h-[46rem]" />
       </div>
       <Cierre />
     </>
@@ -82,10 +75,10 @@ export function Preguntas() {
     <>
       <div className="lectura max-w-[46rem]! w-[min(100%-2.2rem,46rem)]! py-10 lg:py-14">
         <h1>Preguntas frecuentes</h1>
-        <div className="mt-8 border-t border-linea">
+        <div className="mt-10 border-t-2 border-tinta">
           {FAQ.map(([p, r]) => (
             <details key={p} className="group border-b border-linea">
-              <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-[1.15rem] leading-snug font-bold [&::-webkit-details-marker]:hidden">{p}<span className="grid size-8 flex-none place-items-center rounded-full bg-suave text-[1.4rem] leading-none text-verde" aria-hidden="true"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">−</span></span></summary>
+              <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-[1.15rem] leading-snug font-semibold [&::-webkit-details-marker]:hidden">{p}<span className="flex-none text-[1.7rem] leading-none text-azul" aria-hidden="true"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">−</span></span></summary>
               <p className="pr-12 pb-5">{r}</p>
             </details>
           ))}
