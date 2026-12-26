@@ -26,6 +26,8 @@ await Promise.all([390, 768, 1440].map(async (w) => {
     if (d) await q.addInitScript((x) => localStorage.setItem('economia-cotidiana:v1', JSON.stringify(x)), datos[d])
     await q.goto(U + ruta, { waitUntil: 'networkidle' })
     await q.evaluate(() => document.fonts.ready)
+    // Las imágenes de más abajo cargan al acercarse: se recorren antes de la foto.
+    await q.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)) } scrollTo(0, 0); await Promise.all([...document.images].filter((i) => i.offsetParent).map((i) => Promise.race([i.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]))) })
     const ancho = await q.evaluate(() => document.documentElement.scrollWidth)
     if (ancho > w) { fallos++; console.log(n, w, 'se sale:', ancho) }
     await q.screenshot({ path: `${dir}/${n}-${w}.png`, fullPage: true })

@@ -46,7 +46,7 @@ export function ListaAyudas({ nivel = 3 }: { nivel?: 2 | 3 }) {
   const H = `h${nivel}` as 'h2' | 'h3'
   return (
     <>
-      <ul className="divide-y-2 divide-tinta">
+      <ul className="divide-y divide-linea">
         {AYUDAS.map((a) => (
           <li key={a.id} id={a.id} className="grid gap-x-5 gap-y-2 py-6 sm:grid-cols-[4.2rem_1fr]">
             <Dibujo que={a.objeto} className="size-14 sm:size-[4.2rem]" />
@@ -55,7 +55,7 @@ export function ListaAyudas({ nivel = 3 }: { nivel?: 2 | 3 }) {
               <p className="mt-2">{a.que}</p>
               <p className="mt-2"><strong>Para quién:</strong> {a.quien}</p>
               <p className="mt-2"><strong>Cómo pedirlo:</strong> {a.como}</p>
-              {a.ojo && <p className="mt-2 border-l-4 border-almagre pl-3">{a.ojo}</p>}
+              {a.ojo && <p className="mt-2 border-l-2 border-almagre pl-3">{a.ojo}</p>}
               <ul className="mt-2">
                 {a.enlaces.map((e) => <li key={e.url}><a className="enlace" href={e.url} rel="noopener" target="_blank">{e.texto}<span className="sr-only"> (se abre en otra pestaña)</span></a></li>)}
               </ul>

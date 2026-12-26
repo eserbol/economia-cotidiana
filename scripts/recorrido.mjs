@@ -40,6 +40,7 @@ await falla(false)
 enParalelo.push(prueba('portada: el monedero camina y se para en el día 24', async (p) => {
   await p.goto(U)
   const n = () => p.locator('.dia[data-puesta=si]').count()
+  await p.locator('.tablero').scrollIntoViewIfNeeded(); await p.mouse.wheel(0, 250)
   await p.waitForFunction(() => { const k = document.querySelectorAll('.dia[data-puesta=si]').length; return k > 2 && k < 20 })
   await p.waitForFunction(() => document.querySelectorAll('.dia[data-puesta=si]').length === 24 && !document.querySelector('.invisible'), null, { timeout: 20000 })
   assert.equal(await n(), 24)

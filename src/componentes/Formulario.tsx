@@ -78,7 +78,7 @@ export function Formulario({ resultado }: { resultado: string | null }) {
 
   return (
     <form ref={forma} onSubmit={enviar} noValidate inert={!listo} method="post" className="pieza p-5 sm:p-7" aria-label="Pedir la primera sesión gratuita">
-      <div ref={caja} tabIndex={-1} role="alert" className={estado === 'mal' ? 'mb-5 rounded-lg border-2 border-almagre bg-cal p-3 font-semibold' : ''}>{estado === 'mal' && aviso}</div>
+      <div ref={caja} tabIndex={-1} role="alert" className={estado === 'mal' ? 'mb-5 rounded-lg border border-almagre bg-cal p-3 font-semibold' : ''}>{estado === 'mal' && aviso}</div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className="mb-1 block font-bold" htmlFor="nombre">Tu nombre</label>
@@ -95,8 +95,8 @@ export function Formulario({ resultado }: { resultado: string | null }) {
         <legend className="mb-1 font-bold">¿Cuándo te llamo?</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {FRANJAS.map((f) => (
-            <label key={f.id} className="flex min-h-12 items-center gap-2 rounded-lg border-2 border-tinta px-3 py-1.5 leading-tight has-checked:bg-albero has-checked:font-bold">
-              <input type="radio" className="size-5 flex-none accent-tinta" value={f.id} checked={v.franja === f.id} onChange={() => cambia({ franja: f.id })} name="franja" />{f.texto}
+            <label key={f.id} className="flex min-h-12 items-center gap-2 rounded-lg border border-borde px-3 py-1.5 leading-tight has-checked:border-verde has-checked:bg-suave has-checked:font-semibold has-checked:ring-1 has-checked:ring-verde">
+              <input type="radio" className="size-5 flex-none accent-verde" value={f.id} checked={v.franja === f.id} onChange={() => cambia({ franja: f.id })} name="franja" />{f.texto}
             </label>
           ))}
         </div>
@@ -112,7 +112,7 @@ export function Formulario({ resultado }: { resultado: string | null }) {
       {resultado && (
         <div className="mt-5">
           <label className="flex gap-3"><input type="checkbox" name="adjuntar" className="casilla" checked={v.adjuntar} onChange={(e) => cambia({ adjuntar: e.target.checked })} /><span>Adjuntar mi resultado para que Emilio lo vea antes de llamar. <span className="text-tinta2">Es opcional.</span></span></label>
-          <details className="mt-1 ml-9"><summary className="enlace">Ver qué se enviaría</summary><pre className="mt-1 rounded-lg border-2 border-tinta bg-cal p-3 font-sans text-[.95rem] whitespace-pre-wrap">{resultado}</pre></details>
+          <details className="mt-1 ml-9"><summary className="enlace">Ver qué se enviaría</summary><pre className="mt-1 rounded-lg border border-linea bg-cal p-3 font-sans text-[.95rem] whitespace-pre-wrap">{resultado}</pre></details>
         </div>
       )}
       <div className="mt-5">

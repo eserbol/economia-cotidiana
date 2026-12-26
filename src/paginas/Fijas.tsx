@@ -1,20 +1,20 @@
 import type { ReactNode } from 'react'
 import { ListaAyudas } from '../componentes/Comunes'
 import { Pendiente } from '../componentes/Pendiente'
-import { Dibujo } from '../componentes/Objetos'
+import { Dibujo, Escena } from '../componentes/Objetos'
 
 const Cierre = () => (
-  <section className="border-t-2 border-tinta bg-albero">
+  <section className="bg-verde text-blanco">
     <div className="marco flex flex-col items-start gap-5 py-10 md:flex-row md:items-center md:justify-between">
       <div><h2>¿Lo miramos juntos?</h2><p className="mt-2 text-[1.15rem]">La primera sesión es gratis.</p></div>
-      <a href="/primera-sesion/" className="boton w-full md:w-auto">Pedir mi sesión gratis</a>
+      <a href="/primera-sesion/" className="boton boton-albero w-full md:w-auto">Pedir mi sesión gratis</a>
     </div>
   </section>
 )
 
 export function ComoTrabajo() {
   const S = ({ o, t, children }: { o: string; t: string; children: ReactNode }) => (
-    <li className="group relative grid grid-cols-[4rem_minmax(0,1fr)] gap-4 pb-9 last:pb-0"><span className="absolute top-14 bottom-0 left-[1.85rem] w-1.5 bg-tinta group-last:hidden" aria-hidden="true" /><span className="relative grid size-16 place-items-center rounded-lg border-2 border-b-[5px] border-tinta bg-blanco p-2"><Dibujo que={o} className="size-full" /></span><div><h2 className="text-[1.6rem]!">{t}</h2><div className="mt-1 grid gap-2">{children}</div></div></li>
+    <li className="group relative grid grid-cols-[4rem_minmax(0,1fr)] gap-4 pb-9 last:pb-0"><span className="absolute top-14 bottom-0 left-8 w-px bg-borde group-last:hidden" aria-hidden="true" /><span className="relative grid size-16 place-items-center rounded-full bg-suave p-1.5"><Dibujo que={o} className="size-full" /></span><div><h2 className="text-[1.6rem]!">{t}</h2><div className="mt-1 grid gap-2">{children}</div></div></li>
   )
   return (
     <>
@@ -30,9 +30,9 @@ export function ComoTrabajo() {
           </ol>
         </div>
         <aside className="grid gap-8">
-          <div className="rounded-xl border-2 border-tinta bg-cielo p-5">
+          <div className="rounded-2xl bg-suave p-6">
             <h2 className="text-[1.5rem]!">Lo que no hago</h2>
-            <ul className="mt-3 grid gap-2">{['No vendo préstamos, seguros ni cuentas.', 'No digo dónde invertir.', 'No negocio deudas con bancos ni empresas.', 'No prometo resultados.', 'No pido tus claves. Nunca.'].map((x) => <li key={x} className="border-t-2 border-tinta pt-2">{x}</li>)}</ul>
+            <ul className="mt-3 grid gap-2">{['No vendo préstamos, seguros ni cuentas.', 'No digo dónde invertir.', 'No negocio deudas con bancos ni empresas.', 'No prometo resultados.', 'No pido tus claves. Nunca.'].map((x) => <li key={x} className="border-t border-linea pt-2">{x}</li>)}</ul>
           </div>
         </aside>
       </div>
@@ -44,20 +44,20 @@ export function ComoTrabajo() {
 export function QuienSoy() {
   return (
     <>
-      <div className="marco grid grid-cols-1 items-start gap-10 py-10 lg:grid-cols-[1fr_20rem] lg:py-14">
+      <div className="marco grid grid-cols-1 items-start gap-10 py-10 lg:grid-cols-[1fr_28rem] lg:py-14">
         <div className="max-w-[38rem]">
           <h1>Quién soy</h1>
           <p className="mt-4 text-[1.3rem] leading-snug">Soy Emilio. Ayudo a familias a organizar el dinero de casa.</p>
           <p className="mt-5"><Pendiente>experiencia propia de Emilio, contada por él</Pendiente></p>
           <h2 className="mt-10 text-[1.8rem]!">Cómo vas a sentirte en la llamada</h2>
           <ul className="mt-4 grid gap-3">
-            <li className="border-l-4 border-verde pl-4"><strong>Sin vergüenza.</strong> No te voy a reñir ni a preguntar por qué compraste eso.</li>
-            <li className="border-l-4 border-anil pl-4"><strong>Sin prisa.</strong> Si hay que parar, paramos.</li>
-            <li className="border-l-4 border-almagre pl-4"><strong>Sin palabras raras.</strong> Si digo una, me la haces explicar.</li>
+            <li className="border-l-2 border-verde pl-4"><strong>Sin vergüenza.</strong> No te voy a reñir ni a preguntar por qué compraste eso.</li>
+            <li className="border-l-2 border-anil pl-4"><strong>Sin prisa.</strong> Si hay que parar, paramos.</li>
+            <li className="border-l-2 border-almagre pl-4"><strong>Sin palabras raras.</strong> Si digo una, me la haces explicar.</li>
           </ul>
           <p className="mt-8 font-rotulo text-[2rem]">Emilio</p>
         </div>
-        <div className="grid grid-cols-2 gap-3" aria-hidden="true">{[['llaves', 'bg-albero'], ['nevera', 'bg-rosa'], ['mochila', 'bg-cielo'], ['recibo', 'bg-albero']].map(([o, c]) => <span key={o} className={`grid aspect-square place-items-center rounded-xl border-2 border-b-[7px] border-tinta ${c}`}><Dibujo que={o} className="size-3/5" /></span>)}</div>
+        <div className="rounded-2xl bg-[#d9e9e2] pt-4"><Escena que="cocina" w={1100} h={1000} sizes="(min-width: 58rem) 30rem, 90vw" className="w-full" /></div>
       </div>
       <Cierre />
     </>
@@ -82,10 +82,10 @@ export function Preguntas() {
     <>
       <div className="lectura max-w-[46rem]! w-[min(100%-2.2rem,46rem)]! py-10 lg:py-14">
         <h1>Preguntas frecuentes</h1>
-        <div className="mt-8 border-t-2 border-tinta">
+        <div className="mt-8 border-t border-linea">
           {FAQ.map(([p, r]) => (
-            <details key={p} className="group border-b-2 border-tinta">
-              <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-[1.15rem] leading-snug font-bold [&::-webkit-details-marker]:hidden">{p}<span className="grid size-8 flex-none place-items-center rounded-md border-2 border-tinta bg-albero text-[1.4rem] leading-none group-open:bg-cielo" aria-hidden="true"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">−</span></span></summary>
+            <details key={p} className="group border-b border-linea">
+              <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-3 text-[1.15rem] leading-snug font-bold [&::-webkit-details-marker]:hidden">{p}<span className="grid size-8 flex-none place-items-center rounded-full bg-suave text-[1.4rem] leading-none text-verde" aria-hidden="true"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">−</span></span></summary>
               <p className="pr-12 pb-5">{r}</p>
             </details>
           ))}
@@ -114,7 +114,7 @@ export function Ayudas() {
 function Legal({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div className="lectura py-10 lg:py-14 [&_h2]:mt-9 [&_h2]:text-[1.5rem] [&_li]:mt-1.5 [&_p]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
-      <p className="mb-6 rounded-lg border-2 border-tinta bg-cielo px-3 py-2"><strong>Borrador.</strong> Este texto está sin revisar por un profesional.</p>
+      <p className="mb-6 rounded-lg border border-linea bg-cielo px-3 py-2"><strong>Borrador.</strong> Este texto está sin revisar por un profesional.</p>
       <h1 className="text-[2.6rem]!">{titulo}</h1>
       {children}
     </div>

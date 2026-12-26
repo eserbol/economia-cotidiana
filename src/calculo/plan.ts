@@ -47,7 +47,7 @@ export function planSemana(casa: Casa, m: Medidas): Paso[] {
     pon(3, 'ayudas', 'sobre', 'Pregunta qué ayudas os tocan',
       'Llama a tu ayuntamiento y pide cita. No cuentes con ese dinero hasta que lo confirmen.', true)
   if (menos('transporte') > 0)
-    pon(6, 'transporte', 'zapatilla', 'Prueba otro camino dos días',
+    pon(6, 'transporte', 'bus', 'Prueba otro camino dos días',
       `Elige dos trayectos de esta semana para ir andando, en bus o compartiendo coche. Tu idea: ${euros(menos('transporte'))} menos al mes.`)
   if (menos('otros') > 0)
     pon(7, 'otros', 'monedero', 'Pon un tope a los gastos sueltos',

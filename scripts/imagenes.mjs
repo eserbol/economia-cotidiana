@@ -9,7 +9,8 @@ const css = readdirSync('dist/assets').filter((f) => f.endsWith('.css')).map((f)
 const b = await chromium.launch()
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } })
 for (const x of PAGINAS) {
-  await p.setContent(`<style>${css}</style>${cartel(x)}`)
+  const html = cartel(x).replace(/src="\/(img\/[^"]+)"/g, (_, f) => `src="data:image/webp;base64,${readFileSync(`public/${f}`).toString('base64')}"`)
+  await p.setContent(`<style>${css}</style>${html}`, { waitUntil: 'load' })
   await p.evaluate(() => document.fonts.ready)
   await p.screenshot({ path: `public/og/${x.archivo}.png` })
 }

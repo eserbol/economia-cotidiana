@@ -77,14 +77,14 @@ export function Tablero({ mes, antes, partida = 0, alAcabar }: Props) {
             <li key={i} className="dia" style={variables(i)} data-puesta={puesta ? 'si' : 'no'} data-d6={lugar(i, 6).d} data-d10={lugar(i, 10).d}>
               <span className="cemento"><span className="num">{d.dia}</span></span>
               <span className="loseta"><Baldosa tipo={ganada ? GANADA : Math.floor(i / 7)} /><span className="num">{d.dia}</span></span>
-              {objetos.length > 0 && <span className="obj"><Dibujo que={objetoDe[objetos[0]] ?? 'recibo'} className="size-full" /></span>}
+              {objetos.length > 0 && <span className="obj"><Dibujo que={objetoDe[objetos[0]] ?? 'recibo'} className="size-full" pronto /></span>}
               {objetos.length > 1 && <span className="mas">+{objetos.length - 1}</span>}
             </li>
           )
         })}
-        <li className="monedero" style={variables(donde)}><Dibujo que="monedero" /></li>
+        <li className="monedero" style={variables(donde)}><Dibujo que="monedero" pronto /></li>
       </ol>
-      <p className="mt-3 min-h-[3.2rem] rounded-lg border-2 border-tinta bg-blanco px-3 py-2 text-[1rem] leading-snug" aria-hidden="true">
+      <p className="mt-3 min-h-[3.2rem] rounded-lg bg-suave px-3.5 py-2.5 text-[1rem] leading-snug" aria-hidden="true">
         {mes.sinDatos ? 'Pon algún número en «Tu casa» para mover el monedero.'
           : paso === null
             ? tope === 30 ? `Fin de mes. En el monedero: ${euros(mes.dias[29].saldo)}.`
@@ -104,10 +104,10 @@ export function MesEnLista({ mes }: { mes: ResultadoMes }) {
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-left text-[1rem]">
           <caption className="sr-only">Movimientos de cada día</caption>
-          <thead><tr className="border-b-2 border-tinta"><th scope="col" className="py-1 pr-3">Día y movimientos</th><th scope="col" className="py-1 text-right">Queda</th></tr></thead>
+          <thead><tr className="border-b border-linea"><th scope="col" className="py-1 pr-3">Día y movimientos</th><th scope="col" className="py-1 text-right">Queda</th></tr></thead>
           <tbody>
             {mes.dias.map((d) => (
-              <tr key={d.orden} className="border-b border-cemento align-top">
+              <tr key={d.orden} className="border-b border-linea align-top">
                 <td className="py-1.5 pr-3">{frase(d)}</td>
                 <td className="py-1.5 text-right whitespace-nowrap">{d.saldo < 0 ? <>faltan {euros(-d.saldo)}</> : euros(d.saldo)}</td>
               </tr>

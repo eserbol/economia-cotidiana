@@ -50,13 +50,13 @@ export function TuMes() {
   const P = [PasoCasa, PasoMes, PasoDias, PasoPlan, PasoLlamada][paso]
   return (
     <div className="marco pt-5 pb-14">
-      <noscript><p className="mb-5 rounded-lg border-2 border-tinta bg-rosa p-3">Para mover el tablero hace falta activar JavaScript.</p></noscript>
+      <noscript><p className="mb-5 rounded-lg border border-linea bg-rosa p-3">Para mover el tablero hace falta activar JavaScript.</p></noscript>
       <nav aria-label="Pasos" className="no-papel mb-7">
         <ol className="grid grid-cols-5 gap-1.5 sm:gap-2">
           {PASOS.map((p, i) => (
             <li key={p.id}>
               <a href={`#${p.id}`} aria-current={i === paso ? 'step' : undefined}
-                className={`flex h-full min-h-14 flex-col items-center justify-center rounded-lg border-2 border-tinta px-0.5 py-1 text-center text-[.76rem] leading-tight text-tinta no-underline sm:flex-row sm:gap-2 sm:text-[1rem] ${i === paso ? 'border-b-[6px] bg-albero font-bold' : i < paso ? 'bg-cielo' : 'bg-blanco'}`}>
+                className={`flex h-full min-h-14 flex-col items-center justify-center rounded-lg border border-linea px-0.5 py-1 text-center text-[.76rem] leading-tight text-tinta no-underline sm:flex-row sm:gap-2 sm:text-[1rem] ${i === paso ? 'border-verde bg-verde font-semibold text-blanco!' : i < paso ? 'bg-suave' : 'bg-blanco'}`}>
                 <span className="font-rotulo text-[1.15rem]" aria-hidden="true">{i + 1}</span>{p.nombre}
               </a>
             </li>
@@ -78,13 +78,13 @@ const Seguir = ({ a, children }: { a: string; children: ReactNode }) => <a href=
 
 function AvisoEjemplo({ e }: { e: Estado }) {
   if (!e.casa.esEjemplo) return null
-  return <p className="no-papel mb-4 rounded-lg border-2 border-tinta bg-cielo px-3 py-2">Estás viendo una familia inventada. <a href="#casa">Pon tus números</a>.</p>
+  return <p className="no-papel mb-4 rounded-lg border border-linea bg-cielo px-3 py-2">Estás viendo una familia inventada. <a href="#casa">Pon tus números</a>.</p>
 }
 
 /* ── 1. Tu casa ───────────────────────────── */
 
 function Contador({ nombre, valor, min, alCambiar }: { nombre: string; valor: number; min: number; alCambiar: (n: number) => void }) {
-  const b = 'grid size-12 flex-none place-items-center rounded-lg border-2 border-b-4 border-tinta bg-blanco text-[1.5rem] font-bold leading-none disabled:opacity-40'
+  const b = 'grid size-12 flex-none place-items-center rounded-lg border border-borde bg-blanco text-[1.5rem] font-bold leading-none disabled:opacity-40'
   return (
     <div className="flex items-center justify-between gap-3 sm:justify-start" role="group" aria-label={nombre}>
       <span className="font-bold sm:w-28">{nombre}</span>
@@ -100,7 +100,7 @@ function Contador({ nombre, valor, min, alCambiar }: { nombre: string; valor: nu
 function Grupo({ titulo, color, children }: { titulo: string; color: string; children: ReactNode }) {
   return (
     <section className="pieza mt-6 overflow-hidden">
-      <h2 className={`border-b-2 border-tinta px-4 py-2.5 text-[1.35rem] sm:px-6 ${color}`}>{titulo}</h2>
+      <h2 className={`border-b border-linea px-4 py-2.5 text-[1.35rem] sm:px-6 ${color}`}>{titulo}</h2>
       <div className="px-4 sm:px-6">{children}</div>
     </section>
   )
@@ -111,8 +111,8 @@ function Fila({ d, e }: { d: DefPartida; e: Estado }) {
   const pon = (c: Partial<typeof x>) => e.cambia((k) => ({ ...k, partidas: { ...k.partidas, [d.id]: { ...k.partidas[d.id], ...c } } }))
   const semana = x.cada === 'semana' && !x.noLoSe
   return (
-    <div className="grid grid-cols-[2.8rem_1fr] items-center gap-x-3 gap-y-2 border-b-2 border-cemento py-4 last:border-0 md:grid-cols-[3rem_1fr_25rem]">
-      <Dibujo que={objetoDe[d.id]} className="size-11" />
+    <div className="grid grid-cols-[2.8rem_1fr] items-center gap-x-3 gap-y-2 border-b border-linea py-4 last:border-0 md:grid-cols-[3rem_1fr_25rem]">
+      <Dibujo que={objetoDe[d.id]} className="size-12" />
       <div>
         <label htmlFor={`g-${d.id}`} className="leading-tight font-bold">{d.nombre}</label>
         {d.ayuda && <p id={`h-${d.id}`} className="text-[.95rem] leading-snug text-tinta2">{d.ayuda}</p>}
@@ -145,18 +145,18 @@ function PasoCasa({ e, titulo }: PropsPaso) {
       <h1 ref={titulo} tabIndex={-1}>Tu casa</h1>
       <p className="mt-3 text-[1.1rem]">Vale con números a ojo. Lo que no sepas, marca «No lo sé».</p>
       {casa.esEjemplo && (
-        <div className="mt-5 flex flex-col gap-3 rounded-xl border-2 border-tinta bg-cielo p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 rounded-xl border border-linea bg-cielo p-4 sm:flex-row sm:items-center sm:justify-between">
           <p>Hay una <strong>familia inventada</strong> puesta de ejemplo. Escribe encima o empieza en blanco.</p>
           <button type="button" className="boton boton-claro flex-none" onClick={() => e.borrar('vacia')}>Empezar en blanco</button>
         </div>
       )}
-      <Grupo titulo="Quién vive y qué entra" color="bg-albero">
-        <div className="grid gap-3 border-b-2 border-cemento py-4 sm:grid-cols-2">
+      <Grupo titulo="Quién vive y qué entra" color="bg-suave">
+        <div className="grid gap-3 border-b border-linea py-4 sm:grid-cols-2">
           <Contador nombre="Adultos" valor={casa.adultos} min={1} alCambiar={(adultos) => cambia((k) => ({ ...k, adultos }))} />
           <Contador nombre="Menores" valor={casa.menores} min={0} alCambiar={(menores) => cambia((k) => ({ ...k, menores }))} />
         </div>
         {casa.ingresos.map((i, n) => (
-          <fieldset key={i.id} className="border-b-2 border-cemento py-4">
+          <fieldset key={i.id} className="border-b border-linea py-4">
             <legend className="sr-only">Cobro {n + 1}</legend>
             <div className="mb-2 flex items-center gap-3">
               <Dibujo que="sobre" className="size-11" />
@@ -171,8 +171,8 @@ function PasoCasa({ e, titulo }: PropsPaso) {
         ))}
         {casa.ingresos.length < 4 && <button type="button" className="enlace my-2" onClick={() => cambia((k) => ({ ...k, ingresos: [...k.ingresos, { id: `i${Math.max(...k.ingresos.map((i) => Number(i.id.slice(1)))) + 1}`, cents: null, dia: 15 }] }))}>+ Añadir otro cobro</button>}
       </Grupo>
-      <Grupo titulo="Lo primero" color="bg-rosa">{filas(['vivienda', 'luz', 'agua', 'comida'], e)}</Grupo>
-      <Grupo titulo="El día a día" color="bg-cielo">{filas(['transporte', 'hijos', 'movil', 'suscripciones', 'deudas', 'otros'], e)}</Grupo>
+      <Grupo titulo="Lo primero" color="bg-suave">{filas(['vivienda', 'luz', 'agua', 'comida'], e)}</Grupo>
+      <Grupo titulo="El día a día" color="bg-suave">{filas(['transporte', 'hijos', 'movil', 'suscripciones', 'deudas', 'otros'], e)}</Grupo>
       <label className="pieza mt-6 flex gap-3 p-4 sm:px-6"><input type="checkbox" className="casilla" checked={casa.impago} onChange={(ev) => cambia((k) => ({ ...k, impago: ev.target.checked }))} /><span><strong>Tenemos algún recibo sin pagar.</strong> <span className="block text-tinta2">Pasa mucho. Si lo marcas, te enseñamos ayuda gratuita.</span></span></label>
       <div className="mt-7"><Seguir a="mes">Ver mi mes</Seguir></div>
     </div>
@@ -195,7 +195,7 @@ function Resultado({ r, visible = true }: { r: ResultadoMes; visible?: boolean }
 function AvisoAyuda({ e }: { e: Estado }) {
   if (!e.grave.grave) return null
   return (
-    <aside className="mt-6 rounded-xl border-2 border-tinta bg-rosa p-4 sm:p-5">
+    <aside className="mt-6 rounded-xl border border-linea bg-rosa p-4 sm:p-5">
       <h2 className="text-[1.4rem]">Primero, ayuda gratuita</h2>
       <p className="mt-2">{e.grave.esencialesSinCubrir ? `Para casa, luz, agua y comida faltan ${euros(e.grave.faltaEsencial)}. Eso no se arregla solo recortando.` : 'Con recibos sin pagar, lo mejor es pedir ayuda pronto.'} Hay ayudas públicas para esto y son un derecho.</p>
       <a className="enlace text-tinta" href="/ayudas/">Ver las ayudas</a>
@@ -225,8 +225,8 @@ function PasoMes({ e, titulo, viaje, otraVez }: PropsPaso) {
         <div>
           <Tablero mes={e.antes} partida={llegado && viaje ? 0 : viaje} alAcabar={acaba} />
           <dl className="mt-4 grid grid-cols-2 gap-3 text-center">
-            <div className="rounded-lg border-2 border-tinta bg-blanco py-2"><dt>Entra</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.ingresos)}</dd></div>
-            <div className="rounded-lg border-2 border-tinta bg-blanco py-2"><dt>Sale</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.gastos)}</dd></div>
+            <div className="rounded-lg border border-linea bg-blanco py-2"><dt>Entra</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.ingresos)}</dd></div>
+            <div className="rounded-lg border border-linea bg-blanco py-2"><dt>Sale</dt><dd className="font-rotulo text-[1.5rem]">{euros(e.antes.gastos)}</dd></div>
           </dl>
           <MesEnLista mes={e.antes} />
         </div>
@@ -252,7 +252,7 @@ const paso = (max: Cents) => (max > 100_00 ? 500 : 100)
 
 function Ficha({ objeto, titulo, texto, children, activa }: { objeto: string; titulo: string; texto: string; children: ReactNode; activa: boolean }) {
   return (
-    <li className={`grid grid-cols-[3rem_1fr] gap-x-3 border-b-2 border-tinta px-4 py-4 last:border-0 ${activa ? 'bg-[#ffe9ec]' : ''}`}>
+    <li className={`grid grid-cols-[3rem_1fr] gap-x-3 border-b border-linea px-4 py-4 last:border-0 ${activa ? 'bg-suave' : ''}`}>
       <Dibujo que={objeto} className="size-12" />
       <div><h2 className="text-[1.2rem]">{titulo}</h2><p className="text-[1rem] leading-snug text-tinta2">{texto}</p></div>
       <div className="col-span-2 mt-2">{children}</div>
@@ -261,7 +261,7 @@ function Ficha({ objeto, titulo, texto, children, activa }: { objeto: string; ti
 }
 
 function MiniTablero({ antes, despues }: { antes: ResultadoMes; despues: ResultadoMes }) {
-  return <div className="mini" aria-hidden="true">{despues.dias.map((_d, i) => <span key={i} style={{ background: i < despues.diasCubiertos ? (i >= antes.diasCubiertos ? '#ffb3be' : colorSemana(i + 1)) : '#ddd8cd' }} />)}</div>
+  return <div className="mini" aria-hidden="true">{despues.dias.map((_d, i) => <span key={i} style={{ background: i < despues.diasCubiertos ? (i >= antes.diasCubiertos ? '#f0a596' : colorSemana(i + 1)) : '#dfe6e2' }} />)}</div>
 }
 
 function PasoDias({ e, titulo }: PropsPaso) {
@@ -279,7 +279,7 @@ function PasoDias({ e, titulo }: PropsPaso) {
       <h1 ref={titulo} tabIndex={-1}>Gana días</h1>
       <p className="mt-3 max-w-[40rem] text-[1.1rem]">Prueba ideas. Los importes los pones tú, con lo que veas posible. Son pruebas, no promesas.</p>
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-[1fr_27rem]">
-        <div className="sticky top-0 z-20 -mx-4 border-y-2 border-tinta bg-cal px-4 py-3 sm:mx-0 sm:rounded-xl sm:border-2 lg:top-4 lg:bg-transparent lg:border-0 lg:p-0">
+        <div className="sticky top-0 z-20 -mx-4 border-y border-linea bg-cal px-4 py-3 sm:mx-0 sm:rounded-xl sm:border lg:top-4 lg:bg-transparent lg:border-0 lg:p-0 lg:shadow-none">
           <p className="flex flex-wrap items-baseline justify-between gap-x-3 leading-tight"><strong className="font-rotulo text-[1.5rem] lg:text-[2.4rem]">{frase}</strong></p>
           <p className="mb-2 text-[1.05rem] leading-snug lg:mb-4 lg:text-[1.25rem]">{t.llegas}. <strong>{t.falta}.</strong></p>
           <div className="lg:hidden"><MiniTablero antes={antes} despues={despues} /></div>
@@ -303,7 +303,7 @@ function PasoDias({ e, titulo }: PropsPaso) {
             })}
             {elegido && (
               <Ficha objeto="calendario" titulo="Cambiar la fecha de un recibo" texto="No baja el gasto, pero puede darte aire a mitad de mes." activa={movidos.length > 0}>
-                <div className="grid grid-cols-[1.4fr_1fr] gap-2">
+                <div className="grid grid-cols-[1.75fr_1fr] gap-2">
                   <select className="campo" aria-label="Recibo que quieres mover" value={elegido} onChange={(ev) => ponMueve(ev.target.value as PartidaId)}>{recibos.map((d) => <option key={d.id} value={d.id}>{d.corto} ({euros(alMes(casa, d.id))})</option>)}</select>
                   <ElegirDia etiqueta="Nuevo día de cobro del recibo" valor={m.dias[elegido] ?? casa.partidas[elegido].dia} alCambiar={(dia) => { ponMueve(elegido); ponMedidas((k) => { const dias = { ...k.dias, [elegido]: dia }; if (dia === casa.partidas[elegido].dia) delete dias[elegido]; return { ...k, dias } }) }} />
                 </div>
@@ -344,7 +344,7 @@ function PasoPlan({ e, titulo }: PropsPaso) {
       <ol className="mt-6 grid gap-4">
         {pasos.map((p, i) => (
           <li key={p.id} className="pieza grid grid-cols-[3.4rem_1fr] overflow-hidden sm:grid-cols-[4.4rem_1fr_6.5rem]">
-            <span className={`grid place-items-center border-r-2 border-tinta font-rotulo text-[2.2rem] ${['bg-albero', 'bg-rosa', 'bg-cielo'][i]}`}>{i + 1}</span>
+            <span className={`grid place-items-center border-r border-linea font-rotulo text-[2.2rem] bg-suave text-verde`}>{i + 1}</span>
             <div className="p-4 sm:p-5">
               <h2 className="text-[1.4rem]">{p.titulo}</h2>
               <p className="mt-1.5">{p.detalle}</p>
@@ -361,7 +361,7 @@ function PasoPlan({ e, titulo }: PropsPaso) {
       </div>
       {fallo && <p role="alert" className="mt-3 font-semibold">Este navegador no deja guardar la imagen. Haz una captura de pantalla o usa «Imprimir».</p>}
       <div className="no-papel"><AvisoAyuda e={e} /></div>
-      <div className="no-papel mt-8 border-t-2 border-tinta pt-6"><p className="mb-3 text-[1.15rem]">¿Prefieres hacerlo con alguien al lado?</p><Seguir a="llamada">¿Lo miramos juntos?</Seguir></div>
+      <div className="no-papel mt-8 border-t border-linea pt-6"><p className="mb-3 text-[1.15rem]">¿Prefieres hacerlo con alguien al lado?</p><Seguir a="llamada">¿Lo miramos juntos?</Seguir></div>
     </div>
   )
 }
@@ -394,7 +394,7 @@ function Borrar({ e }: { e: Estado }) {
   const [pregunta, ponPregunta] = useState(false)
   const [hecho, ponHecho] = useState(false)
   return (
-    <div className="no-papel mt-12 border-t-2 border-cemento pt-4 text-[1rem]">
+    <div className="no-papel mt-12 border-t border-linea pt-4 text-[1rem]">
       <p>Tus números se quedan en este navegador. Nadie más los ve.</p>
       {pregunta
         ? <p className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2"><strong>¿Borrar todo lo que has puesto?</strong>

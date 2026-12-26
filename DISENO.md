@@ -34,28 +34,30 @@ Un calendario de imanes: recibos pillados, notas a mano, dibujos de los niños.
 3. **No castiga.** Sin casillas rojas, sin "pierdes". El cemento es un suelo a medias, y un suelo a medias se termina.
 4. **Sirve para todo el recorrido.** Los cinco pasos son cinco baldosas; las medidas ponen baldosas.
 
+## Segunda versión: más profesional y en 3D
+
+Emilio pidió un aspecto más profesional e imágenes en 3D. La idea del suelo sigue igual; cambia cómo se ve.
+
+- **Fuera** los contornos gruesos, los cantos de ficha y las franjas de muchos colores.
+- **Un color manda:** verde botella. El albero queda para el botón de la portada. Los demás colores solo viven en las baldosas y en los objetos.
+- **Objetos en 3D propios**, modelados y renderizados con Blender en `arte/objetos.py`. Sustituyen a los dibujos SVG. Siguen sin salir huchas ni monedas.
+- **Letra:** Red Hat Display para títulos y Red Hat Text para leer. Licencia libre, servidas desde la propia web.
+
 ## Reglas
 
-**Color con función.** Cada semana del mes tiene un dibujo y un color, para situarse de un vistazo. Los días ganados son siempre rosas. El cemento es siempre "sin cubrir". Nunca se usa solo el color: también cambian el dibujo, el borde y el texto.
+**Color con función.** Cada semana tiene un dibujo y un color. Los días ganados son siempre rosas y con ondas. Los días sin cubrir son huecos grises. Nunca se usa solo el color.
 
 | Nombre | Hex | Uso |
 |---|---|---|
-| Tinta | `#1B1F3B` | Texto y contornos |
-| Cal | `#FFFDF7` | Fondo de lectura |
-| Albero | `#FFC53A` | Portada, semana 1 |
-| Almagre | `#C93218` | Botón principal, semana 2 |
-| Verde botella | `#0B6E5B` | Semana 3, "cubierto" |
-| Añil | `#2A3D9E` | Semana 4, enlaces |
-| Rosa | `#FFB3BE` | Días ganados |
-| Cielo | `#CBE8F3` | Semana 5, avisos tranquilos |
-| Cemento | `#DDD8CD` | Días sin cubrir |
+| Tinta | `#14332C` | Texto y pie |
+| Verde botella | `#0B5A4B` | Portada, botones, enlaces |
+| Albero | `#F3B73A` | Botón sobre verde |
+| Suave | `#EEF5F1` | Fondos de apoyo |
+| Rosa pálido | `#FBE9E4` | Avisos de ayuda |
+| Almagre | `#A93820` | Errores |
 
-**Letra.** Sansita para títulos y números de baldosa: tiene aire de rótulo y de envase, sin ser infantil. Asap para leer. Las dos son de Omnibus-Type, con licencia libre, y se sirven desde la propia web. Texto base de 18 px.
+**Piezas.** Blanco, borde fino y sombra suave. Las baldosas tienen brillo de cerámica.
 
-**Piezas.** Contorno de tinta y un canto grueso abajo, como una ficha de madera apoyada en la mesa. Sin degradados ni sombras difuminadas.
+**Objetos.** Luz cálida desde la izquierda, materiales mates, latón y acero. Todos con la misma cámara. Los pequeños pesan unos 4 KB cada uno.
 
-**Dibujos.** SVG propios: llaves, bombilla, grifo, móvil, tele, nevera, mochila, recibo, zapatilla, cesta, sobre, monedero, teléfono. Nada de huchas, monedas ni caras sonrientes.
-
-**Servicios.** Van en un tique de compra, no en una rejilla de tarjetas: es la forma honrada de enseñar precios.
-
-**Movimiento.** Solo uno, y explica el dinero: el monedero avanza, se para a pagar cada recibo y pone baldosas hasta donde llega. Se puede saltar y repetir. Con `prefers-reduced-motion` aparece directamente el resultado. Sin sonido.
+**Movimiento.** Solo uno, y explica el dinero: el monedero avanza, paga cada recibo y pone baldosas hasta donde llega. Se puede saltar y repetir. Con `prefers-reduced-motion` aparece directamente el resultado. Sin sonido.

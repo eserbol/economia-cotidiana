@@ -34,3 +34,4 @@
 - Sin analítica, sin cookies y sin nada de terceros. Letras servidas desde la propia web.
 - Los importes redondos van sin decimales (150 €) y el resto como 1.234,56 €.
 - Los `[PENDIENTE]` se ven en la web a propósito.
+- Los objetos son imágenes WebP ya hechas, no 3D en directo: se ven igual y no cargan el móvil.

@@ -14,8 +14,8 @@ const dibujo = [
   (_a: string, b: string, c: string) => <><path fill={b} d="M0 0a50 50 0 0050 50A50 50 0 00100 0zM0 100a50 50 0 0150-50 50 50 0 0150 50z" /><circle cx="50" cy="50" r="12" fill={c} /></>,
 ]
 const colores = [
-  ['#ffc53a', '#c93218', '#fffdf7'], ['#e2492c', '#ffc53a', '#1b1f3b'], ['#0b6e5b', '#bfe5c9', '#ffc53a'],
-  ['#2a3d9e', '#cbe8f3', '#e2492c'], ['#8fcfe4', '#2a3d9e', '#ffc53a'], ['#ffb3be', '#c93218', '#fffdf7'],
+  ['#f3b73a', '#b8442c', '#fffdf7'], ['#c9563a', '#f0c987', '#14332c'], ['#0b5a4b', '#a9d3c0', '#f3b73a'],
+  ['#26417f', '#c4dbea', '#d9694b'], ['#9cc9d6', '#26417f', '#f3b73a'], ['#f6b8ac', '#b8442c', '#fffdf7'],
 ]
 export const GANADA = 5
 
