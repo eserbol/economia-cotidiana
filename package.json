@@ -1,0 +1,39 @@
+{
+  "name": "economia-cotidiana",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "tipos": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run tipos && vite build && vite build --ssr src/entrada-servidor.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "previa": "wrangler pages dev dist --port 8788",
+    "correo-simulado": "node scripts/correo-simulado.mjs",
+    "imagenes": "node scripts/imagenes.mjs",
+    "recorrido": "node scripts/recorrido.mjs",
+    "capturas": "node scripts/capturas.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/asap": "^6.0.0",
+    "@fontsource/sansita": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
