@@ -20,5 +20,5 @@ Cloudflare Pages: orden `npm run build`, carpeta `dist`, Node 22. Variables en `
 
 - `src/calculo` cálculos, sin interfaz · `src/servidor` y `functions` formulario · `src/contenido` textos con datos
 - Para rehacer las imágenes de compartir: `CONSERVAR_SSR=1 npm run build && npm run imagenes && npm run build`
-- Imágenes (necesita `bpy` y Python 3.13): `node arte/texturas.mjs`, `python arte/habitacion.py CARPETA` para las fotos, `python arte/objetos.py CARPETA` para los objetos y `sh arte/empaquetar.sh CARPETA`
+- Imágenes (necesita `bpy` y Python 3.13): `node arte/texturas.mjs`, `python arte/habitacion.py CARPETA` para las fotos, `python arte/directo.py CARPETA` para la portada en 3D, `python arte/objetos.py CARPETA` para los objetos y `sh arte/empaquetar.sh CARPETA`
 - Lee también: PENDIENTE.md, DECISIONES.md, DISENO.md y FUENTES.md

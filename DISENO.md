@@ -62,4 +62,5 @@ Hubo una segunda versión, verde y con objetos en 3D sueltos. Era correcta, pero
 - **Letra.** Archivo, estrecha en los títulos, con aire de rótulo. Literata, solo cuando habla Emilio. Licencia libre y recortadas al español: 64 KB entre las dos.
 - **Baldosas.** Cada semana tiene su dibujo. Los días con recibos llevan una baldosa lisa con el objeto. Los días ganados son rosas. Los que faltan son mortero. Nunca se usa solo el color.
 - **Movimiento.** Uno: el monedero avanza, paga y coloca baldosas hasta donde llega. Con `prefers-reduced-motion` sale directamente el resultado. Sin sonido.
+- **Portada en 3D, solo en ordenadores.** Al bajar, la cámara se acerca y las seis baldosas de la pila se colocan en los huecos. Arranca igual que la foto. En el móvil, con movimiento reducido, con ahorro de datos o si el equipo va lento, se queda la foto.
 - **Fotos.** Son renders propios (`arte/habitacion.py`), no fotos reales ni de banco.

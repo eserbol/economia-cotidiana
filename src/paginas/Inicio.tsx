@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { casaDeEjemplo, escenario } from '../calculo/casa'
 import { simularMes } from '../calculo/mes'
 import { titular } from '../calculo/resumen'
-import { Foto, imagen } from '../componentes/Objetos'
+import { Portada } from '../componentes/Portada'
+import { Foto } from '../componentes/Objetos'
 import { Tablero } from '../componentes/Tablero'
 import { Servicios } from '../componentes/Tique'
 
@@ -24,19 +25,7 @@ export function Inicio() {
   const acaba = useCallback(() => ponHecho(1), [])
   return (
     <>
-      <section className="relative lg:h-[min(62.5vw,58rem)] lg:min-h-[40rem]">
-        <div className="marco relative z-10 pt-7 pb-6 lg:pt-32">
-          <h1 className="text-[clamp(3.2rem,20vw,8.6rem)]! leading-[.93]! lg:leading-[.84]! lg:text-[clamp(6rem,9.6vw,9.4rem)]!">¿A qué día llegas?</h1>
-          <div className="mt-6 lg:mt-8 lg:flex lg:items-center lg:gap-8">
-            <a href="/tu-mes/" className="boton w-full px-9! py-4! text-[1.15rem]! sm:w-auto">Ver mi mes</a>
-            <p className="mt-4 max-w-[25rem] text-[1.12rem] leading-snug lg:mt-0">Pon lo que entra y lo que sale en casa, y mira hasta qué día alcanza. Son dos minutos, es gratis y no hay que registrarse.</p>
-          </div>
-        </div>
-        <picture>
-          <source media="(min-width: 58rem)" srcSet={`${imagen('ancha-p')} 1500w, ${imagen('ancha-g')} 2400w`} sizes="100vw" width={2400} height={1500} />
-          <img src={imagen('alta-p')} srcSet={`${imagen('alta-p')} 800w, ${imagen('alta-g')} 1000w`} sizes="100vw" width={1000} height={1160} alt="" fetchPriority="high" className="aspect-[10/9] w-full object-cover object-[50%_22%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-bottom" />
-        </picture>
-      </section>
+      <Portada />
 
       <section className="marco grid grid-cols-1 gap-x-16 gap-y-10 py-16 lg:grid-cols-[1fr_20rem] lg:py-28">
         <div ref={caja}><Tablero mes={mes} partida={viaje} alAcabar={acaba} /></div>

@@ -34,4 +34,7 @@
 - Sin analítica, sin cookies y sin nada de terceros. Letras servidas desde la propia web.
 - Los importes redondos van sin decimales (150 €) y el resto como 1.234,56 €.
 - Los `[PENDIENTE]` se ven en la web a propósito.
-- Los objetos son imágenes WebP ya hechas, no 3D en directo: se ven igual y no cargan el móvil.
+- Los objetos son imágenes WebP ya hechas. El 3D en directo está solo en la portada y solo en ordenadores.
+- **3D sin librerías.** Three.js pesa unos 150 KB; el motor propio (`src/componentes/portada3d.ts`), 4 KB. Es posible porque la luz viene pintada desde Blender (`arte/directo.py`) y no se calcula en el navegador.
+- El 3D se carga cuando la página ya está lista. Si quien visita ya ha empezado a bajar, no se activa, para no moverle la página.
+- Para probarlo en cualquier equipo: `/?3d=si`.

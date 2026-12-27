@@ -77,6 +77,22 @@
   .marca { display: inline-block; border-radius: 2px; background: #fff3d1; padding: .1rem .5rem; font-size: .85rem; font-weight: 700; }
   .casilla { width: 1.6rem; height: 1.6rem; flex: none; accent-color: var(--color-azul); margin-top: .1rem; }
 
+  /* ── Portada ───────────────────────────── */
+  .portada-cuadro { position: relative; overflow: clip; }
+  .portada-lienzo { display: none; }
+  @media (min-width: 58rem) {
+    .portada { --alto: max(40rem, min(62.5vw, 58rem)); }
+    .portada-cuadro { height: var(--alto); }
+    .portada-lienzo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; }
+    .portada-3d { height: calc(var(--alto) + 110vh); }
+    .portada-3d .portada-cuadro { position: sticky; top: min(0px, calc(100vh - var(--alto))); }
+    .portada-3d .portada-lienzo { opacity: 1; }
+    .portada-titulo, .portada-texto, .portada-frases p { transition: opacity .35s, transform .45s; }
+    .portada-frases p { position: absolute; left: 0; bottom: 0; font-size: clamp(3.4rem, 5.4vw, 5.2rem); line-height: .95; opacity: 0; transform: translateY(1.2rem); }
+    .portada:not([data-acto='0']) :is(.portada-titulo, .portada-texto) { opacity: 0; transform: translateY(-1.2rem); }
+    .portada[data-acto='1'] .portada-frases p:first-child, .portada[data-acto='2'] .portada-frases p:last-child { opacity: 1; transform: none; }
+  }
+
   /* ── Tablero ───────────────────────────── */
   .tablero-caja { container-type: inline-size; }
   .tablero { --h: 3px; --c: 6; --f: 5; --x: var(--x6); --y: var(--y6); position: relative; display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: var(--h); list-style: none; }

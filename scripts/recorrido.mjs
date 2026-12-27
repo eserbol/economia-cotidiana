@@ -8,7 +8,7 @@ const U = process.env.URL_WEB || 'http://localhost:8788', C = 'http://127.0.0.1:
 const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8')
 const correos = () => fetch(C).then((r) => r.json())
 const falla = (f) => fetch(`${C}/modo`, { method: 'POST', body: JSON.stringify({ falla: f }) })
-const b = await chromium.launch()
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 let bien = 0, mal = 0
 const abre = async (o = {}) => {
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'es-ES', reducedMotion: 'reduce', ...o })
@@ -99,6 +99,19 @@ enParalelo.push(prueba('solo con teclado: saltar al contenido, mover una ficha y
   assert.equal(await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid')
   await p.keyboard.press('End'); await ve(p, 'Ganas 3 días')
 }))
+enParalelo.push(prueba('portada en 3D: baja, coloca las baldosas y el botón sigue ahí', async (p) => {
+  await p.goto(U + '/?3d=si'); await p.waitForSelector('.portada-3d', { timeout: 30000 })
+  assert.equal(await p.locator('.portada').getAttribute('data-acto'), '0')
+  await p.evaluate(() => scrollTo(0, 500)); await espera(() => p.locator('.portada').getAttribute('data-acto'), '1')
+  await p.evaluate(() => scrollTo(0, 1000)); await espera(() => p.locator('.portada').getAttribute('data-acto'), '2')
+  const c = await p.locator('.portada .boton').boundingBox(); assert.ok(c.y > 0 && c.y < 800)
+  await p.locator('.portada .boton').click(); await p.getByRole('heading', { name: 'Tu casa' }).waitFor()
+}, { viewport: { width: 1440, height: 810 }, reducedMotion: 'no-preference' }))
+for (const [n, o] of [['móvil', { reducedMotion: 'no-preference' }], ['movimiento reducido', { viewport: { width: 1440, height: 810 } }]]) enParalelo.push(prueba(`portada sin 3D: ${n} se queda con la foto y no descarga nada más`, async (p) => {
+  const pedido = []; p.on('request', (r) => /fondo|malla/.test(r.url()) && pedido.push(r.url()))
+  await p.goto(U); await p.waitForTimeout(3500)
+  assert.deepEqual(pedido, []); assert.equal(await p.locator('.portada-3d').count(), 0)
+}, o))
 enParalelo.push(prueba('ingresos 0 y fijos mayores que los ingresos', async (p) => {
   await p.goto(U + '/tu-mes/')
   await p.getByLabel('Cobro 1: importe').fill('0'); await p.goto(U + '/tu-mes/#mes'); await ve(p, 'Este mes no entra dinero')
