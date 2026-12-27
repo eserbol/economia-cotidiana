@@ -102,7 +102,7 @@ enParalelo.push(prueba('solo con teclado: saltar al contenido, mover una ficha y
 enParalelo.push(prueba('portada en 3D: baja, coloca las baldosas y el botón sigue ahí', async (p) => {
   await p.goto(U + '/?3d=si'); await p.waitForSelector('.portada-3d', { timeout: 30000 })
   assert.equal(await p.locator('.portada').getAttribute('data-acto'), '0')
-  await p.evaluate(() => scrollTo(0, 500)); await espera(() => p.locator('.portada').getAttribute('data-acto'), '1')
+  await p.evaluate(() => scrollTo(0, 330)); await espera(() => p.locator('.portada').getAttribute('data-acto'), '1')
   await p.evaluate(() => scrollTo(0, 1000)); await espera(() => p.locator('.portada').getAttribute('data-acto'), '2')
   const c = await p.locator('.portada .boton').boundingBox(); assert.ok(c.y > 0 && c.y < 800)
   await p.locator('.portada .boton').click(); await p.getByRole('heading', { name: 'Tu casa' }).waitFor()
